@@ -1,31 +1,28 @@
-import { StyleSheet } from 'react-native';
+import React from 'react';
+import { ScrollView, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { HeroSection } from '@/components/PortfolioComponents/HeroSection';
+import { AboutSection } from '@/components/PortfolioComponents/AboutSection';
+import { SkillsSection } from '@/components/PortfolioComponents/SkillSection';
+import { ProjectsSection } from '@/components/PortfolioComponents/ProjectSection';
+import { GithubActivity } from '@/components/PortfolioComponents/GithubActivity';
+import { ContactSection } from '@/components/PortfolioComponents/ContactSection';
 
-import EditScreenInfo from '@/components/EditScreenInfo';
-import { Text, View } from '@/components/Themed';
-
-export default function TabOneScreen() {
+// --- Main App Component ---
+export default function App() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Tab One</Text>
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-      <EditScreenInfo path="app/(tabs)/index.tsx" />
-    </View>
+    <SafeAreaView className="flex-1 bg-gray-900">
+        <ScrollView>
+            <HeroSection />
+            <View className="divide-y divide-gray-800">
+                <AboutSection />
+                <SkillsSection />
+                <ProjectsSection />
+                <GithubActivity />
+                <ContactSection/>
+            </View>
+        </ScrollView>
+    </SafeAreaView>
   );
-}
+};
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%',
-  },
-});
